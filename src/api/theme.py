@@ -53,8 +53,8 @@ LanguageParam = Annotated[str | None, BeforeValidator(validate_language_alpha2)]
 
 async def is_cover_used_by_other_themes(db: AsyncSession, cover_id: int, theme_id: int) -> bool:
     # Lock cover row until commit so concurrent droppers of same cover serialize
-    await db.exec(select(CoverImage.id).where(CoverImage.id == cover_id).with_for_update())
-    result = await db.exec(select(Theme.id).where(Theme.cover_image_id == cover_id, Theme.id != theme_id).limit(1))
+    await db.execute(select(CoverImage.id).where(CoverImage.id == cover_id).with_for_update())
+    result = await db.execute(select(Theme.id).where(Theme.cover_image_id == cover_id, Theme.id != theme_id).limit(1))
     return result.first() is not None
 
 
